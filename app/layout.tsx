@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
     startupImage: [
       {
-        url: "/images/splash-screen.jpg",
+        url: "/images/loding - page.jpg",
       },
     ],
   },
