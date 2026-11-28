@@ -5,21 +5,16 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  viewportFit: "cover",
+  viewportFit: "cover", // จำเป็นเพื่อให้ env(safe-area-inset-top) ทำงานบน iPhone
 };
 
 export const metadata: Metadata = {
   title: "ASA | สถาปนิก'70",
   description: "ARCHITECT'70 UNHEARD HEIGHTS - 27 APR – 02 MAY 2027",
   appleWebApp: {
-    capable: true,
+    capable: true, // บังคับเต็มจอบน iOS
     title: "สถาปนิก'70",
     statusBarStyle: "black-translucent",
-    startupImage: [
-      {
-        url: "/images/loding - page.jpg",
-      },
-    ],
   },
 };
 
