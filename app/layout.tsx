@@ -1,16 +1,18 @@
-import AppSplash from "@/components/AppSplash";
+import type { Metadata, Viewport } from "next";
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="th">
-      <body style={{ margin: 0, backgroundColor: "#000000" }}>
-        <AppSplash />
-        {children}
-      </body>
-    </html>
-  );
-}
+export const viewport: Viewport = {
+  themeColor: "#0042E6",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  viewportFit: "cover",
+};
+
+export const metadata: Metadata = {
+  title: "ASA Architect'70",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Architect'70",
+  },
+};
