@@ -585,56 +585,17 @@ function HomeContent() {
         </section>
 
         {/* ================= 6. EXPO ITEM RESERVATION BANNER ================= */}
-        <section style={{ padding: "26px 20px 0 20px" }}>
-          <div
-            style={{
-              position: "relative",
-              borderRadius: "18px",
-              background: "linear-gradient(135deg, #FFF7ED 0%, #F3F4F6 100%)",
-              color: "#111827",
-              padding: "18px 14px 18px 18px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "8px",
-              overflow: "hidden",
-            }}
-          >
-            <div style={{ zIndex: 1 }}>
-              <span
-                style={{
-                  display: "inline-block",
-                  fontSize: "10px",
-                  fontWeight: 700,
-                  padding: "3px 10px",
-                  borderRadius: "9999px",
-                  backgroundColor: "#E6195E",
-                  color: "#FFFFFF",
-                  marginBottom: "8px",
-                }}
-              >
-                New
-              </span>
-              <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 800 }}>
-                Expo Item Reservation
-              </h3>
-              <p style={{ margin: "4px 0 12px 0", fontSize: "12px", color: "#4B5563" }}>
-                Scan item QR codes to reserve
-              </p>
+        <section className="reservation-section">
+          <div className="reservation-card">
+            <span className="reservation-badge">New!</span>
+
+            <div className="reservation-content">
+              <h3 className="reservation-title">Expo Item Reservation</h3>
+              <p className="reservation-desc">Scan item QR codes to reserve</p>
               <button
                 type="button"
                 onClick={handleScanClick}
-                style={{
-                  backgroundColor: "#111827",
-                  color: "#FFFFFF",
-                  border: "none",
-                  borderRadius: "9999px",
-                  padding: "8px 18px",
-                  fontSize: "12.5px",
-                  fontWeight: 600,
-                  fontFamily: "inherit",
-                  cursor: "pointer",
-                }}
+                className="reservation-btn"
               >
                 Scan now
               </button>
@@ -643,13 +604,7 @@ function HomeContent() {
             <img
               src="/images/สมาร์ตโฟนโปร่งใสพร้อม QR บนแท่นอำพัน 1.png"
               alt="Scan item QR codes"
-              style={{
-                width: "124px",
-                height: "128px",
-                objectFit: "contain",
-                marginBottom: "-18px",
-                flexShrink: 0,
-              }}
+              className="reservation-phone"
             />
           </div>
         </section>
