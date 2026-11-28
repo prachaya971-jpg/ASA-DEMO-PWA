@@ -417,3 +417,27 @@
     right: 14px;
   }
 }
+
+.reservation-phone {
+  position: absolute;
+  right: clamp(-10px, -1vw, 10px);
+  bottom: 0;
+  height: calc(100% + 16px); /* สูงกว่ากล่องการ์ด 16px เสมอทุกเครื่อง */
+  width: auto;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* จอมือถือเล็กมาก (เช่น Android 360px) — ปรับแค่ padding ไม่ต้องลดความสูงมือถือ */
+@media (max-width: 360px) {
+  .reservation-card {
+    padding: 22px 110px 16px 14px;
+  }
+  .reservation-phone {
+    right: -12px;
+  }
+}
+
+
+

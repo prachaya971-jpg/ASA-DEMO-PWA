@@ -618,6 +618,7 @@ function HomeContent() {
       />
 
       {/* ================= 8. EVENT PASS QR MODAL (Member Only) ================= */}
+     {/* ================= 8. EVENT PASS QR MODAL (Member Only) ================= */}
       {showQrModal && (
         <div
           onClick={() => setShowQrModal(false)}
@@ -626,6 +627,7 @@ function HomeContent() {
             inset: 0,
             backgroundColor: "rgba(0,0,0,0.72)",
             backdropFilter: "blur(6px)",
+            WebkitBackdropFilter: "blur(6px)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -649,28 +651,35 @@ function HomeContent() {
             <h3 style={{ margin: 0, fontSize: "19px", fontWeight: 800 }}>
               Your Event Pass is Ready
             </h3>
-            <p style={{ margin: "6px 0 24px 0", fontSize: "14px", color: "#4B5563" }}>
+            <p style={{ margin: "6px 0 20px 0", fontSize: "14px", color: "#4B5563" }}>
               Scan your QR code at the entrance
             </p>
 
             <div
               style={{
-                width: "190px",
-                height: "190px",
+                width: "210px",
+                height: "210px",
                 margin: "0 auto",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                border: "8px solid #111827",
-                borderRadius: "14px",
               }}
             >
-              <QrCode size={156} color="#111827" strokeWidth={1.6} />
+              <img
+                src="/images/2048px-QR_Code_Model_1_Example 1.png"
+                alt="Event Pass QR Code"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "contain",
+                  display: "block",
+                }}
+              />
             </div>
 
             <div
               style={{
-                marginTop: "18px",
+                marginTop: "14px",
                 fontSize: "13px",
                 letterSpacing: "0.08em",
                 color: "#9CA3AF",

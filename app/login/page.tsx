@@ -8,11 +8,13 @@ import { ChevronLeft } from "lucide-react";
 const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-inter",
 });
 
 const notoSansThai = Noto_Sans_Thai({
   subsets: ["thai"],
   weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-noto-sans-thai",
 });
 
 export default function LoginPage() {
@@ -34,8 +36,9 @@ export default function LoginPage() {
 
   return (
     <div
-      className={`${inter.className}${notoSansThai.className} login-page-bg`}
+      className={`${inter.variable} ${notoSansThai.variable} login-page-bg`}
       style={{
+        fontFamily: "var(--font-inter), var(--font-noto-sans-thai), sans-serif",
         position: "relative",
         minHeight: "100dvh",
         width: "100%",
@@ -272,7 +275,6 @@ export default function LoginPage() {
 
           <p className="login-subtitle">
             Enter your email or mobile number to receive an
-            <br />
             OTP for verification.
           </p>
         </div>
