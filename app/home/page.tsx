@@ -3,6 +3,7 @@
 import React, { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Inter, Noto_Sans_Thai } from "next/font/google";
+import { EXHIBITORS } from "@/data/expoMock";
 import {
   ScanLine,
   Bell,
@@ -105,6 +106,7 @@ function HomeContent() {
 
               <button
                 type="button"
+                onClick={() => router.push("/notifications")}
                 aria-label="Notifications"
                 style={{
                   width: "38px",
@@ -142,7 +144,7 @@ function HomeContent() {
             />
           </div>
 
-         {/* ================= 2. EVENT PASS BAR ================= */}
+          {/* ================= 2. EVENT PASS BAR ================= */}
           <div
             style={{
               position: "relative",
@@ -264,7 +266,7 @@ function HomeContent() {
               </button>
             )}
           </div>
-          </div>
+        </div>
 
         {/* ================= 3. UPCOMING EVENT ================= */}
         <section style={{ padding: "20px 20px 0 20px" }}>
@@ -430,23 +432,44 @@ function HomeContent() {
                 </div>
 
                 {/* Countdown Badges */}
-                <div style={{ position: "relative", zIndex: 2, display: "flex", gap: "6px" }}>
-                  {["15d", "9h", "55m"].map((t) => (
-                    <span
-                      key={t}
-                      style={{
-                        backgroundColor: "#FFFFFF",
-                        color: "#000000",
-                        fontSize: "11px",
-                        fontWeight: 800,
-                        padding: "4px 8px",
-                        borderRadius: "6px",
-                      }}
-                    >
-                      {t}
-                    </span>
+                <div
+                  style={{
+                    position: "relative",
+                    zIndex: 2,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "6px",
+                  }}
+                >
+                  {["15d", "9h", "55m"].map((t, index, arr) => (
+                    <React.Fragment key={t}>
+                      <span
+                        style={{
+                          backgroundColor: "#FFFFFF",
+                          color: "#000000",
+                          fontSize: "11px",
+                          fontWeight: 800,
+                          padding: "4px 8px",
+                          borderRadius: "6px",
+                        }}
+                      >
+                        {t}
+                      </span>
+                      {index < arr.length - 1 && (
+                        <span
+                          style={{
+                            color: "#FFFFFF",
+                            fontSize: "12px",
+                            fontWeight: 800,
+                          }}
+                        >
+                          :
+                        </span>
+                      )}
+                    </React.Fragment>
                   ))}
                 </div>
+
               </div>
             ))}
           </div>
@@ -521,63 +544,77 @@ function HomeContent() {
             <h2 style={{ margin: 0, fontSize: "20px", fontWeight: 700 }}>
               Exhibitor Directory
             </h2>
-            <span
+            <button
+              type="button"
+              onClick={() =>
+                router.push(isMember ? "/expo?role=member" : "/expo")
+              }
               style={{
+                background: "none",
+                border: "none",
+                padding: 0,
                 fontSize: "13px",
                 color: "rgba(255,255,255,0.7)",
                 display: "flex",
                 alignItems: "center",
                 gap: "2px",
+                fontFamily: "inherit",
+                cursor: "pointer",
               }}
             >
               See all <ChevronRight size={15} />
-            </span>
+            </button>
           </div>
 
           <div className="sponsors-grid">
-            {SPONSORS.map((sp) => (
-              <div key={sp.name} className="sponsor-item">
+            {EXHIBITORS.map((ex) => (
+              <div
+                key={ex.id}
+                className="sponsor-item"
+                role="button"
+                tabIndex={0}
+                onClick={() => router.push(`/expo/${ex.id}`)}
+                style={{ cursor: "pointer" }}
+              >
                 <div
                   style={{
                     width: "100%",
                     aspectRatio: "1 / 1",
                     borderRadius: "16px",
-                    backgroundColor: "#FFFFFF",
-                    color: sp.color,
+                    backgroundColor: ex.logoBg || "#FFFFFF",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: "18px",
-                    fontWeight: 900,
                     overflow: "hidden",
-                    padding: 0,
+                    padding: "8px",
                     boxSizing: "border-box",
                   }}
                 >
-                  {sp.image ? (
-                    <img
-                      src={sp.image}
-                      alt={sp.name}
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        display: "block",
-                      }}
-                    />
-                  ) : (
-                    sp.name
-                  )}
+                  <img
+                    src={ex.logo}
+                    alt={ex.name}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "contain",
+                      transform: "scale(1.18)",
+                      display: "block",
+                    }}
+                  />
                 </div>
                 <span
                   style={{
-                    fontSize: "12.5px",
+                    fontSize: "12px",
                     fontWeight: 500,
                     color: "rgba(255,255,255,0.85)",
                     textAlign: "center",
+                    display: "-webkit-box",
+                    WebkitLineClamp: 2,
+                    WebkitBoxOrient: "vertical",
+                    overflow: "hidden",
                   }}
                 >
-                  {sp.label}
+                  {ex.name}
                 </span>
               </div>
             ))}
@@ -608,187 +645,191 @@ function HomeContent() {
             />
           </div>
         </section>
-      </div>
+      </div >
 
       {/* ================= 7. FLOATING BOTTOM NAVIGATION BAR ================= */}
-      <FloatingBottomNav
+      < FloatingBottomNav
         activeTab="home"
         isMember={isMember}
         onRequireLogin={openGuestSheet}
       />
 
       {/* ================= 8. EVENT PASS QR MODAL (Member Only) ================= */}
-     {/* ================= 8. EVENT PASS QR MODAL (Member Only) ================= */}
-      {showQrModal && (
-        <div
-          onClick={() => setShowQrModal(false)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            backgroundColor: "rgba(0,0,0,0.72)",
-            backdropFilter: "blur(6px)",
-            WebkitBackdropFilter: "blur(6px)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "24px",
-            zIndex: 60,
-          }}
-        >
+      {/* ================= 8. EVENT PASS QR MODAL (Member Only) ================= */}
+      {
+        showQrModal && (
           <div
-            onClick={(e) => e.stopPropagation()}
+            onClick={() => setShowQrModal(false)}
             style={{
-              width: "100%",
-              maxWidth: "340px",
-              backgroundColor: "#FFFFFF",
-              color: "#111827",
-              borderRadius: "24px",
-              padding: "32px 24px 28px 24px",
-              textAlign: "center",
-              boxShadow: "0 20px 50px rgba(0,0,0,0.5)",
+              position: "fixed",
+              inset: 0,
+              backgroundColor: "rgba(0,0,0,0.72)",
+              backdropFilter: "blur(6px)",
+              WebkitBackdropFilter: "blur(6px)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "24px",
+              zIndex: 60,
             }}
           >
-            <h3 style={{ margin: 0, fontSize: "19px", fontWeight: 800 }}>
-              Your Event Pass is Ready
-            </h3>
-            <p style={{ margin: "6px 0 20px 0", fontSize: "14px", color: "#4B5563" }}>
-              Scan your QR code at the entrance
-            </p>
-
             <div
+              onClick={(e) => e.stopPropagation()}
               style={{
-                width: "210px",
-                height: "210px",
-                margin: "0 auto",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
+                width: "100%",
+                maxWidth: "340px",
+                backgroundColor: "#FFFFFF",
+                color: "#111827",
+                borderRadius: "24px",
+                padding: "32px 24px 28px 24px",
+                textAlign: "center",
+                boxShadow: "0 20px 50px rgba(0,0,0,0.5)",
               }}
             >
-              <img
-                src="/images/2048px-QR_Code_Model_1_Example 1.png"
-                alt="Event Pass QR Code"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "contain",
-                  display: "block",
-                }}
-              />
-            </div>
-
-            <div
-              style={{
-                marginTop: "14px",
-                fontSize: "13px",
-                letterSpacing: "0.08em",
-                color: "#9CA3AF",
-              }}
-            >
-              9334243343434434
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowQrModal(false)}
-              style={{
-                marginTop: "22px",
-                width: "140px",
-                height: "44px",
-                borderRadius: "9999px",
-                backgroundColor: "#27272A",
-                color: "#FFFFFF",
-                border: "none",
-                fontSize: "14px",
-                fontWeight: 600,
-                fontFamily: "inherit",
-                cursor: "pointer",
-              }}
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* ================= 9. LOGIN BOTTOM SHEET (Guest Only) ================= */}
-      {showLoginSheet && (
-        <div
-          onClick={() => setShowLoginSheet(false)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            backgroundColor: "rgba(0,0,0,0.68)",
-            backdropFilter: "blur(4px)",
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-            zIndex: 60,
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              width: "100%",
-              maxWidth: "430px",
-              backgroundColor: "#18181B",
-              borderTopLeftRadius: "24px",
-              borderTopRightRadius: "24px",
-              borderTop: "1px solid rgba(255,255,255,0.12)",
-              padding: "20px 24px max(32px, env(safe-area-inset-bottom, 32px)) 24px",
-              boxSizing: "border-box",
-            }}
-          >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
-                Login Required
+              <h3 style={{ margin: 0, fontSize: "19px", fontWeight: 800 }}>
+                Your Event Pass is Ready
               </h3>
-              <button
-                type="button"
-                onClick={() => setShowLoginSheet(false)}
+              <p style={{ margin: "6px 0 20px 0", fontSize: "14px", color: "#4B5563" }}>
+                Scan your QR code at the entrance
+              </p>
+
+              <div
                 style={{
-                  background: "rgba(255,255,255,0.1)",
-                  border: "none",
-                  borderRadius: "9999px",
-                  width: "32px",
-                  height: "32px",
-                  color: "#FFFFFF",
+                  width: "210px",
+                  height: "210px",
+                  margin: "0 auto",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
+                }}
+              >
+                <img
+                  src="/images/2048px-QR_Code_Model_1_Example 1.png"
+                  alt="Event Pass QR Code"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                    display: "block",
+                  }}
+                />
+              </div>
+
+              <div
+                style={{
+                  marginTop: "14px",
+                  fontSize: "13px",
+                  letterSpacing: "0.08em",
+                  color: "#9CA3AF",
+                }}
+              >
+                9334243343434434
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowQrModal(false)}
+                style={{
+                  marginTop: "22px",
+                  width: "140px",
+                  height: "44px",
+                  borderRadius: "9999px",
+                  backgroundColor: "#27272A",
+                  color: "#FFFFFF",
+                  border: "none",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  fontFamily: "inherit",
                   cursor: "pointer",
                 }}
               >
-                <X size={18} />
+                Close
               </button>
             </div>
+          </div>
+        )
+      }
 
-            <p style={{ margin: "10px 0 22px 0", fontSize: "14px", color: "rgba(255,255,255,0.75)", lineHeight: 1.5 }}>
-              {sheetReason}
-            </p>
-
-            <button
-              type="button"
-              onClick={() => router.push("/login")}
+      {/* ================= 9. LOGIN BOTTOM SHEET (Guest Only) ================= */}
+      {
+        showLoginSheet && (
+          <div
+            onClick={() => setShowLoginSheet(false)}
+            style={{
+              position: "fixed",
+              inset: 0,
+              backgroundColor: "rgba(0,0,0,0.68)",
+              backdropFilter: "blur(4px)",
+              display: "flex",
+              alignItems: "flex-end",
+              justifyContent: "center",
+              zIndex: 60,
+            }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
               style={{
                 width: "100%",
-                height: "48px",
-                borderRadius: "14px",
-                background: "linear-gradient(90deg, #E61919 0%, #80199C 50%, #0044FF 100%)",
-                color: "#FFFFFF",
-                border: "none",
-                fontSize: "15px",
-                fontWeight: 700,
-                fontFamily: "inherit",
-                cursor: "pointer",
+                maxWidth: "430px",
+                backgroundColor: "#18181B",
+                borderTopLeftRadius: "24px",
+                borderTopRightRadius: "24px",
+                borderTop: "1px solid rgba(255,255,255,0.12)",
+                padding: "20px 24px max(32px, env(safe-area-inset-bottom, 32px)) 24px",
+                boxSizing: "border-box",
               }}
             >
-              Login / Verify
-            </button>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>
+                  Login Required
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setShowLoginSheet(false)}
+                  style={{
+                    background: "rgba(255,255,255,0.1)",
+                    border: "none",
+                    borderRadius: "9999px",
+                    width: "32px",
+                    height: "32px",
+                    color: "#FFFFFF",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    cursor: "pointer",
+                  }}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <p style={{ margin: "10px 0 22px 0", fontSize: "14px", color: "rgba(255,255,255,0.75)", lineHeight: 1.5 }}>
+                {sheetReason}
+              </p>
+
+              <button
+                type="button"
+                onClick={() => router.push("/login")}
+                style={{
+                  width: "100%",
+                  height: "48px",
+                  borderRadius: "14px",
+                  background: "linear-gradient(90deg, #E61919 0%, #80199C 50%, #0044FF 100%)",
+                  color: "#FFFFFF",
+                  border: "none",
+                  fontSize: "15px",
+                  fontWeight: 700,
+                  fontFamily: "inherit",
+                  cursor: "pointer",
+                }}
+              >
+                Login / Verify
+              </button>
+            </div>
           </div>
-        </div>
-      )}
-    </div>
+        )
+      }
+    </div >
   );
 }
 

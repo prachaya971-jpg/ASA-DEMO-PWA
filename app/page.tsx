@@ -4,6 +4,7 @@ import React, { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Inter, Noto_Sans_Thai } from "next/font/google";
 import { Search } from "lucide-react";
+import { useGuestMode } from "@/hooks/useGuestMode";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,6 +18,8 @@ const notoSansThai = Noto_Sans_Thai({
 
 export default function WelcomePage() {
   const router = useRouter();
+  const { setAsGuest } = useGuestMode();
+
   const [currentSlide, setCurrentSlide] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -303,7 +306,9 @@ export default function WelcomePage() {
             flex: 1,
             minHeight: 0,
             transform: `translateX(calc(-${currentSlide * 100}% + ${dragOffset}px))`,
-            transition: isDragging ? "none" : "transform 0.35s cubic-bezier(0.25, 1, 0.5, 1)",
+            transition: isDragging
+              ? "none"
+              : "transform 0.35s cubic-bezier(0.25, 1, 0.5, 1)",
           }}
         >
           {slides.map((slide, index) => (
@@ -392,7 +397,8 @@ export default function WelcomePage() {
                         width: "28px",
                         height: "28px",
                         borderRadius: "8px",
-                        background: "linear-gradient(135deg, #2563EB 0%, #D91464 100%)",
+                        background:
+                          "linear-gradient(135deg, #2563EB 0%, #D91464 100%)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -423,10 +429,22 @@ export default function WelcomePage() {
                   <p className="asa-desc">{slide.description}</p>
                 ) : (
                   <div className="asa-meta">
-                    <p style={{ margin: 0, fontWeight: 500, color: "rgba(255, 255, 255, 0.95)" }}>
+                    <p
+                      style={{
+                        margin: 0,
+                        fontWeight: 500,
+                        color: "rgba(255, 255, 255, 0.95)",
+                      }}
+                    >
                       {slide.date}
                     </p>
-                    <p style={{ margin: 0, fontWeight: 400, color: "rgba(255, 255, 255, 0.85)" }}>
+                    <p
+                      style={{
+                        margin: 0,
+                        fontWeight: 400,
+                        color: "rgba(255, 255, 255, 0.85)",
+                      }}
+                    >
                       {slide.location}
                     </p>
                   </div>
@@ -455,7 +473,8 @@ export default function WelcomePage() {
                   height: "5px",
                   width: currentSlide === index ? "24px" : "16px",
                   borderRadius: "9999px",
-                  backgroundColor: currentSlide === index ? "#E6195E" : "#FFFFFF",
+                  backgroundColor:
+                    currentSlide === index ? "#E6195E" : "#FFFFFF",
                   border: "none",
                   padding: 0,
                   cursor: "pointer",
@@ -476,7 +495,8 @@ export default function WelcomePage() {
                   paddingLeft: "24px",
                   paddingRight: "24px",
                   borderRadius: "14px",
-                  background: "linear-gradient(90deg, #E61919 0%, #80199C 50%, #0044FF 100%)",
+                  background:
+                    "linear-gradient(90deg, #E61919 0%, #80199C 50%, #0044FF 100%)",
                   color: "#FFFFFF",
                   fontWeight: 600,
                   letterSpacing: "0.01em",
@@ -489,8 +509,12 @@ export default function WelcomePage() {
                   cursor: "pointer",
                   transition: "transform 0.15s ease, opacity 0.15s ease",
                 }}
-                onMouseDown={(e) => (e.currentTarget.style.transform = "scale(0.98)")}
-                onMouseUp={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                onMouseDown={(e) =>
+                  (e.currentTarget.style.transform = "scale(0.98)")
+                }
+                onMouseUp={(e) =>
+                  (e.currentTarget.style.transform = "scale(1)")
+                }
               >
                 Next
               </button>
@@ -505,7 +529,10 @@ export default function WelcomePage() {
               >
                 {/* ปุ่ม Guest */}
                 <button
-                  onClick={() => router.push("/home")}
+                  onClick={() => {
+                    setAsGuest();
+                    router.push("/home?role=guest");
+                  }}
                   className="asa-btn"
                   style={{
                     flex: 1,
@@ -519,10 +546,15 @@ export default function WelcomePage() {
                     justifyContent: "center",
                     border: "none",
                     cursor: "pointer",
-                    transition: "transform 0.15s ease, background-color 0.15s ease",
+                    transition:
+                      "transform 0.15s ease, background-color 0.15s ease",
                   }}
-                  onMouseDown={(e) => (e.currentTarget.style.transform = "scale(0.98)")}
-                  onMouseUp={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                  onMouseDown={(e) =>
+                    (e.currentTarget.style.transform = "scale(0.98)")
+                  }
+                  onMouseUp={(e) =>
+                    (e.currentTarget.style.transform = "scale(1)")
+                  }
                 >
                   Guest
                 </button>
@@ -534,7 +566,8 @@ export default function WelcomePage() {
                   style={{
                     flex: 1,
                     borderRadius: "14px",
-                    background: "linear-gradient(90deg, #E61919 0%, #80199C 50%, #0044FF 100%)",
+                    background:
+                      "linear-gradient(90deg, #E61919 0%, #80199C 50%, #0044FF 100%)",
                     color: "#FFFFFF",
                     fontWeight: 600,
                     fontFamily: "inherit",
@@ -546,8 +579,12 @@ export default function WelcomePage() {
                     cursor: "pointer",
                     transition: "transform 0.15s ease, opacity 0.15s ease",
                   }}
-                  onMouseDown={(e) => (e.currentTarget.style.transform = "scale(0.98)")}
-                  onMouseUp={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                  onMouseDown={(e) =>
+                    (e.currentTarget.style.transform = "scale(0.98)")
+                  }
+                  onMouseUp={(e) =>
+                    (e.currentTarget.style.transform = "scale(1)")
+                  }
                 >
                   Login
                 </button>
